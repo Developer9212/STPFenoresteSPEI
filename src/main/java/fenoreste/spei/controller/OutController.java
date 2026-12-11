@@ -74,7 +74,7 @@ public class OutController {
 
 			return ResponseEntity.ok(geolocalizacionVo);
 
-		} catch (IOException | IllegalArgumentException e) {
+		} catch (Exception e) {
 			return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
 					.body(Collections.singletonMap(
 							"error",

@@ -7,6 +7,7 @@ import fenoreste.spei.modeloSalida.GeolocalizacionVo;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -17,13 +18,17 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class GeolocalizacionServer {
 
-    private final OkHttpClient client = new OkHttpClient.Builder()
+    private  OkHttpClient client = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .build();
 
+    @Autowired
+    private SSLUtil sslUtil;
+
+
     public GeolocalizacionVo obtenerUbicacionServidor(String token)
-            throws IOException {
+            throws Exception {
 
         GeolocalizacionVo geolocalizacionVo = new GeolocalizacionVo();
 
@@ -34,6 +39,7 @@ public class GeolocalizacionServer {
                 .get()
                 .build();
 
+        client = sslUtil.OKHttpClientModificado();
         try (Response response = client.newCall(request).execute()) {
 
             if (!response.isSuccessful()) {

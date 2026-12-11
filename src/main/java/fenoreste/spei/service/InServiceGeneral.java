@@ -347,7 +347,6 @@ public class InServiceGeneral {
                                             // consumoCsnTDD.retirarSaldo(tb_url_tdd.getDato2(),tarjeta.getIdtarjeta(),in.getMonto());
                                             log.info("::::::::::::::::::::::::::::::::::::::::::::::_________aplicado:" + transferenciaSpei);
                                             if (transferenciaSpei == -1) {
-                                                log.info("Entrooooooooo");
                                                 operacion.setMensaje_core("Error por registro duplicado en temporal");
                                                 operacion.setResponsecode(26);
                                                 abonoSpeiService.guardar(operacion);
@@ -1303,6 +1302,14 @@ public class InServiceGeneral {
                 // buscamos si esta en elgrupo 88 personas
                 //persona = personaService.buscarPorCurpGrupo(persona.getCurp(), 88);
                 if (persona == null) {
+                    if (persona.getPk().getIdgrupo() == 10) {
+                        response.setMensaje("OK");
+                        response.setId(999);
+                    }else{
+                        log.info(".........Grupo para socio,no permitido para operar SPEI........");
+                        response.setMensaje("Grupo para socio,no permitido para operar SPEI........");
+                        response.setId(19);
+                    }
                     // Confirmamo que siga bloqueado en sopar
                    /*  Sopar sopar = soparService.buscarPorIdTipo(personaPk, "lista_personas_bloqueadas_cnbv");
                     if (sopar == null) {

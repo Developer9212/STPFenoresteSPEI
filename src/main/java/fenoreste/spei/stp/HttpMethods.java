@@ -44,6 +44,8 @@ public class HttpMethods {
     private String endpointConsultaOperacionesHistorica = "operaciones/historica";
     private String endpointConsultaOperacionesFechaN = "operaciones/fechaNatural";
 
+
+    private  String endpointRegistraCuenta = "https://demo.stpmex.com/speiws/rest/cuentaModule/fisica";
     Gson gson = new Gson();
 
     private String idtabla = "spei_salida";
@@ -55,8 +57,6 @@ public class HttpMethods {
 
         try {
             JSONObject json = new JSONObject();
-
-
             client = new OkHttpClient.Builder()
                     .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS) // Tiempo de espera para establecer la conexión
                     .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)    // Tiempo de espera para la lectura de datos
@@ -105,7 +105,6 @@ public class HttpMethods {
         return resultado;
     }
 
-
     public String conciliacionHistorica(String requestPeticion) {
         String resultado = "";
         try {
@@ -128,8 +127,6 @@ public class HttpMethods {
         return resultado;
     }
 
-
-
     public String consultaSaldo(String requestPeticion) {
         String resultado = "";
         try {
@@ -151,6 +148,30 @@ public class HttpMethods {
         }
         return resultado;
     }
+
+    public String registraCuentaPersonaFisica(String requestPeticion) {
+        String resultado = "";
+        try {
+            JSONObject json = new JSONObject();
+            client = sslUtil.OKHttpClientModificado();
+            log.info("Peticion registra cuenta PF:" + requestPeticion);
+            mediaType = MediaType.parse("application/json");
+            body = RequestBody.create(mediaType, requestPeticion);
+            String url = endpointRegistraCuenta;
+            log.info("Consultando la URL:" + url);
+            request = new Request.Builder()
+                    .url(url)
+                    .method("POST", body).addHeader("Content-Type", "application/json").build();
+            response = client.newCall(request).execute();
+            resultado = response.body().string();
+            log.info("Resultado STP Registra cuenta PF:" + resultado);
+        } catch (Exception e) {
+            log.info("Error al registrar cuenta persona fisica:" + e.getMessage());
+        }
+        return resultado;
+    }
+
+
 
     public String formaUrl(Integer opcion) {//1.-Spei salida 2.-Conciliacion
         String url = "";
