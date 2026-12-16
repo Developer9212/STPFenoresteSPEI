@@ -1301,7 +1301,9 @@ public class InServiceGeneral {
             //if (persona.getPk().getIdgrupo() == 10) {//|| persona.getPk().getIdgrupo() == 12) { //se omite grupo 12 el 26/12/2024
                 // buscamos si esta en elgrupo 88 personas
                 //persona = personaService.buscarPorCurpGrupo(persona.getCurp(), 88);
-                if (persona == null) {
+            System.out.println("Vamos a buscar persona");
+                if (persona != null) {
+                    System.out.println("Pasaa");
                     if (persona.getPk().getIdgrupo() == 10) {
                         response.setMensaje("OK");
                         response.setId(999);

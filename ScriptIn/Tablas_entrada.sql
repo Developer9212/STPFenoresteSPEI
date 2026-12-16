@@ -38,6 +38,7 @@ CREATE TABLE speirecibido
     retardo                 boolean default false,
     stp_ok                  boolean default false,
     tsliquidacion           text,
+    encurso                 boolean,
 
     primary key (id,claverastreo,tsliquidacion)
 );
